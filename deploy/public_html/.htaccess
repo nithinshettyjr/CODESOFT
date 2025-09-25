@@ -1,0 +1,40 @@
+# Enable rewriting
+RewriteEngine On
+
+# If the request is not for a file or directory
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Rewrite to index.php
+RewriteRule ^ index.php [QSA,L]
+
+# PHP settings
+<IfModule mod_php7.c>
+    # Set max execution time
+    php_value max_execution_time 300
+    # Set memory limit
+    php_value memory_limit 256M
+    # Enable file uploads
+    php_value file_uploads On
+    # Maximum allowed size for uploaded files
+    php_value upload_max_filesize 64M
+    # Maximum size of POST data that PHP will accept
+    php_value post_max_size 64M
+</IfModule>
+
+# CORS Headers
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    Header set Access-Control-Allow-Headers "Origin, X-Requested-With, Content-Type, Accept, Authorization"
+</IfModule>
+
+# Set security headers
+<IfModule mod_headers.c>
+    # Protect against XSS attacks
+    Header set X-XSS-Protection "1; mode=block"
+    # Prevent MIME-sniffing
+    Header set X-Content-Type-Options "nosniff"
+    # Prevent clickjacking
+    Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
