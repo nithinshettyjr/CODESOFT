@@ -1,0 +1,16 @@
+.payment-methods-container {
+  max-width: 500px;
+}
+
+.payment-method-item {
+  transition: all 0.3s ease;
+}
+
+.payment-method-item:hover {
+  background-color: rgba(0, 123, 255, 0.05);
+  border-color: rgba(0, 123, 255, 0.5) !important;
+}
+
+.payment-method-item.border-primary {
+  background-color: rgba(0, 123, 255, 0.1);
+}
